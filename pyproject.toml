@@ -1,0 +1,19 @@
+[project]
+name = "reemote-examples"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "reemote",
+    "reemote-cli",
+]
+
+[dependency-groups]
+dev = [
+    "mkdocstrings[python]>=1.0.8",
+]
+
+[tool.uv.sources]
+reemote = { path = "../reemote", editable = true }
+reemote-cli = { path = "../reemote-cli", editable = true }

@@ -1,0 +1,119 @@
+# Copyright (c) 2026 Kim Jarvis.
+# SPDX-License-Identifier: EPL-2.0
+
+[project]
+site_name = "reemote-examples"
+site_url = "https://reemote.org/"
+site_description = "Configure and deploy servers from Python: a generator-based, two-phase execution model with pure, idempotent operations."
+repo_url = "https://github.com/kimjarvis/reemote"
+repo_name = "kimjarvis/reemote"
+
+not_in_nav = '''
+/examples/actions.md
+/examples/demonstrations/
+'''
+
+nav = [
+  { "Home" = "home.md" },
+  { "Articles" = [
+    { "General" = [
+      { "Configuration Management" = "articles/linux.md" },
+      { "Configure a website" = "articles/website.md" },
+      { "Migrating Ansible Roles" = "articles/migrate.md" },
+    ] },
+    { "Connectors" = [
+      { "Docker connector" = "articles/docker_connector.md" },
+    ] },
+    { "Modules" = [
+      { "Alpine" = "articles/alpine.md" },
+      { "Caddy" = "articles/caddy.md" },
+      { "Crontab" = "articles/crontab.md" },
+      { "CrowdSec and WireGuard" = "articles/crowdsec.md" },
+      { "DNF" = "articles/dnf.md" },
+      { "Docker Compose" = "articles/docker_compose_v2.md" },
+      { "Fail2ban" = "articles/fail2ban.md" },
+      { "Files" = "articles/files.md" },
+      { "firewalld" = "articles/firewalld.md" },
+      { "Fluent Bit" = "articles/fluent_bit.md" },
+      { "Incus" = "articles/incus.md" },
+      { "iptables" = "articles/iptables.md" },
+      { "Logrotate" = "articles/logrotate.md" },
+      { "nftables" = "articles/nftables.md" },
+      { "Using Netplan with Python" = "articles/netplan.md" },
+      { "PAM U2F" = "articles/pam_u2f.md" },
+      { "Podman and Quadlet" = "articles/podman.md" },
+      { "Proxmox" = "articles/proxmox.md" },
+      { "Rust" = "articles/rust.md" },
+      { "Step CA" = "articles/step_ca.md" },
+      { "Sysctl" = "articles/sysctl.md" },
+      { "systemd_networkd" = "articles/systemd_networkd.md" },
+      { "Tailscale and WireGuard" = "articles/tailscale.md" },
+      { "Managing Python on servers using Python" = "articles/uv.md" },
+    ] },
+  ] }
+]
+
+[project.theme]
+name = "material"
+features = [
+  "navigation.instant",
+  "navigation.sections",
+  "navigation.top",
+  "content.code.copy",
+  "content.code.annotate",
+  "search.highlight",
+]
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.highlight = {}
+pymdownx.superfences = {}
+
+[project.plugins.search]
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = [
+  # Besides the installed reemote package, the example scripts are
+  # importable by file name so docs/examples.md can render their
+  # module docstrings (the explanation lives in the example itself).
+  # The connector demonstration lives under scripts/ (a namespace
+  # package with no __init__.py); the repo root lets mkdocstrings
+  # resolve it as scripts.docker_files.
+  ".",
+]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_style = "google"
+show_root_heading = true
+show_root_toc_entry = true
+heading_level = 2
+show_source = false
+show_if_no_docstring = true
+merge_init_into_class = true
+separate_signature = true
+show_signature_annotations = true
+signature_crossrefs = true
+show_bases = false
+show_symbol_type_heading = true
+  # TypedDict fields and command-descriptor fields are documented
+  # once (in the class docstring's Attributes table / the class
+  # signature); the extension drops their duplicate member entries
+  # by kind, so new entry types need no filter updates.
+extensions = [
+  "scripts/hide_data_fields.py",
+]
+  # Render class/function docstrings, but not the docstrings of
+  # UPPERCASE class constants (e.g. FILENAME_MARKER, COMMAND), which
+  # are implementation detail rather than part of the documented API.
+filters = [
+  "!^_",
+  "!^[A-Z][A-Z0-9_]*$",
+  "!^(parse|parse_.+|process|command|shell|transfer|wait)$", # fact/descriptor plumbing (e.g. DefaultIpv4Address.parse_route), not public API
+  "!^(name|group|args|kwargs)$", # Host/OperationRequest/LogEntry/InventoryEntry plumbing fields
+  "!^(close_wave|mark_unknown)$", # WaveReport driver-internal bookkeeping (signatures reference the private WaveRuntime), not consumer API
+]
