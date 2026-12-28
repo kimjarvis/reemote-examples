@@ -475,7 +475,7 @@ dev = [
     { name = "pytest", specifier = ">=9.1.1" },
     { name = "pytest-asyncio", specifier = ">=1.4.0" },
     { name = "pyyaml", specifier = ">=6.0.2" },
-    { name = "reemote-testing", git = "https://github.com/kimjarvis/reemote-testing.git?tag=v0.4.0" },
+    { name = "reemote-testing", git = "https://github.com/kimjarvis/reemote-testing.git?tag=v0.5.0" },
     { name = "ruff", specifier = ">=0.17.2" },
 ]
 docs = [
