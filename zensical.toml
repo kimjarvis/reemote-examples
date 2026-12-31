@@ -4,17 +4,111 @@
 [project]
 site_name = "reemote-examples"
 site_url = "https://reemote.org/"
-site_description = "Configure and deploy servers from Python: a generator-based, two-phase execution model with pure, idempotent operations."
-repo_url = "https://github.com/kimjarvis/reemote"
-repo_name = "kimjarvis/reemote"
+site_description = "Configuration roles and articles for reemote: Python server configuration and deployment."
+repo_url = "https://github.com/kimjarvis/reemote-examples"
+repo_name = "kimjarvis/reemote-examples"
 
 not_in_nav = '''
-/examples/actions.md
-/examples/demonstrations/
+/articles/release015.md
 '''
 
 nav = [
-  { "Home" = "home.md" },
+  { "Home" = "index.md" },
+  { "Roles" = [
+    { "Web Servers" = [
+      { "apache" = "roles/apache.md" },
+      { "apache_php_fpm" = "roles/apache_php_fpm.md" },
+      { "caddy" = "roles/caddy.md" },
+      { "nginx" = "roles/nginx.md" },
+      { "haproxy" = "roles/haproxy.md" },
+      { "passenger" = "roles/passenger.md" },
+      { "php" = "roles/php.md" },
+      { "php_memcached" = "roles/php_memcached.md" },
+      { "php_mysql" = "roles/php_mysql.md" },
+      { "php_pecl" = "roles/php_pecl.md" },
+      { "php_pgsql" = "roles/php_pgsql.md" },
+      { "php_redis" = "roles/php_redis.md" },
+      { "php_versions" = "roles/php_versions.md" },
+      { "php_xdebug" = "roles/php_xdebug.md" },
+    ] },
+    { "Databases" = [
+      { "postgresql" = "roles/postgresql.md" },
+    ] },
+    { "Caches and Shared Storage" = [
+      { "memcached" = "roles/memcached.md" },
+      { "redis" = "roles/redis.md" },
+      { "varnish" = "roles/varnish.md" },
+      { "nfs" = "roles/nfs.md" },
+      { "glusterfs" = "roles/glusterfs.md" },
+      { "samba" = "roles/samba.md" },
+    ] },
+    { "Language Runtimes and Tooling" = [
+      { "java" = "roles/java.md" },
+      { "pip" = "roles/pip.md" },
+      { "ruby" = "roles/ruby.md" },
+      { "composer" = "roles/composer.md" },
+      { "drush" = "roles/drush.md" },
+      { "git" = "roles/git.md" },
+      { "kubectl" = "roles/kubectl.md" },
+      { "helm" = "roles/helm.md" },
+      { "mailhog" = "roles/mailhog.md" },
+      { "packer" = "roles/packer.md" },
+      { "postfix" = "roles/postfix.md" },
+      { "supervisor" = "roles/supervisor.md" },
+      { "daemonize" = "roles/daemonize.md" },
+      { "go" = "roles/go.md" },
+      { "exim" = "roles/exim.md" },
+      { "rustup" = "roles/rustup.md" },
+    ] },
+    { "Vendor Repositories and Platforms" = [
+      { "repo_epel" = "roles/repo_epel.md" },
+      { "repo_remi" = "roles/repo_remi.md" },
+      { "docker" = "roles/docker.md" },
+      { "rabbitmq" = "roles/rabbitmq.md" },
+      { "containerd" = "roles/containerd.md" },
+      { "datadog" = "roles/datadog.md" },
+      { "kibana" = "roles/kibana.md" },
+      { "elasticsearch" = "roles/elasticsearch.md" },
+      { "solr" = "roles/solr.md" },
+      { "fluentd" = "roles/fluentd.md" },
+      { "kubernetes" = "roles/kubernetes.md" },
+      { "node_exporter" = "roles/node_exporter.md" },
+      { "aws_inspector" = "roles/aws_inspector.md" },
+      { "munin_node" = "roles/munin_node.md" },
+      { "tailscale" = "roles/tailscale.md" },
+    ] },
+    { "Base System" = [
+      { "hosts" = "roles/hosts.md" },
+      { "swap" = "roles/swap.md" },
+      { "zfs" = "roles/zfs.md" },
+      { "systemd" = "roles/systemd.md" },
+      { "systemd_journald" = "roles/systemd_journald.md" },
+      { "systemd_networkd" = "roles/systemd_networkd.md" },
+      { "nut_client" = "roles/nut_client.md" },
+      { "netplan" = "roles/netplan.md" },
+      { "backup" = "roles/backup.md" },
+      { "logrotate" = "roles/logrotate.md" },
+    ] },
+    { "Security and Certificates" = [
+      { "security" = "roles/security.md" },
+      { "ssh_chroot_jail" = "roles/ssh_chroot_jail.md" },
+      { "clamav" = "roles/clamav.md" },
+      { "firewall" = "roles/firewall.md" },
+      { "certbot" = "roles/certbot.md" },
+      { "step_ca" = "roles/step_ca.md" },
+      { "htpasswd" = "roles/htpasswd.md" },
+      { "fail2ban" = "roles/fail2ban.md" },
+      { "wireguard" = "roles/wireguard.md" },
+    ] },
+    { "Accounts" = [
+      { "users" = "roles/users.md" },
+      { "github_users" = "roles/github_users.md" },
+      { "dotfiles" = "roles/dotfiles.md" },
+    ] },
+    { "Time Synchronisation" = [
+      { "ntp" = "roles/ntp.md" },
+    ] },
+  ] },
   { "Articles" = [
     { "General" = [
       { "Configuration Management" = "articles/linux.md" },
@@ -50,8 +144,9 @@ nav = [
       { "Tailscale and WireGuard" = "articles/tailscale.md" },
       { "Managing Python on servers using Python" = "articles/uv.md" },
     ] },
-  ] }
+  ] },
 ]
+
 
 [project.theme]
 name = "material"
@@ -78,12 +173,7 @@ pymdownx.superfences = {}
 
 [project.plugins.mkdocstrings.handlers.python]
 paths = [
-  # Besides the installed reemote package, the example scripts are
-  # importable by file name so docs/examples.md can render their
-  # module docstrings (the explanation lives in the example itself).
-  # The connector demonstration lives under scripts/ (a namespace
-  # package with no __init__.py); the repo root lets mkdocstrings
-  # resolve it as scripts.docker_files.
+  "src",
   ".",
 ]
 
@@ -100,20 +190,10 @@ show_signature_annotations = true
 signature_crossrefs = true
 show_bases = false
 show_symbol_type_heading = true
-  # TypedDict fields and command-descriptor fields are documented
-  # once (in the class docstring's Attributes table / the class
-  # signature); the extension drops their duplicate member entries
-  # by kind, so new entry types need no filter updates.
 extensions = [
-  "scripts/hide_data_fields.py",
+  "scripts/bridge_roles.py",
 ]
-  # Render class/function docstrings, but not the docstrings of
-  # UPPERCASE class constants (e.g. FILENAME_MARKER, COMMAND), which
-  # are implementation detail rather than part of the documented API.
 filters = [
   "!^_",
   "!^[A-Z][A-Z0-9_]*$",
-  "!^(parse|parse_.+|process|command|shell|transfer|wait)$", # fact/descriptor plumbing (e.g. DefaultIpv4Address.parse_route), not public API
-  "!^(name|group|args|kwargs)$", # Host/OperationRequest/LogEntry/InventoryEntry plumbing fields
-  "!^(close_wave|mark_unknown)$", # WaveReport driver-internal bookkeeping (signatures reference the private WaveRuntime), not consumer API
 ]
