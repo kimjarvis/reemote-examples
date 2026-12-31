@@ -53,8 +53,8 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Pin Python 3.13 (override local .python-version path)
-        run: uv python pin 3.13
+      - name: Pin Python 3.13.5 (override local .python-version path)
+        run: uv python pin 3.13.5
 
       - name: Install the project (dev group)
         run: uv sync --group dev
