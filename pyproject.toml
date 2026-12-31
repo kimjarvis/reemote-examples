@@ -12,8 +12,20 @@ dependencies = [
 [dependency-groups]
 dev = [
     "mkdocstrings[python]>=1.0.8",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
 ]
+
+[build-system]
+requires = []
+build-backend = "_build_backend"
+backend-path = ["."]
 
 [tool.uv.sources]
 reemote = { path = "../reemote", editable = true }
 reemote-cli = { path = "../reemote-cli", editable = true }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
