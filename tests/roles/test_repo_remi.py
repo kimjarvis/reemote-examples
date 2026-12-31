@@ -41,12 +41,12 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.modules.files import files as files_module
+from reemote.rolevars import RoleVarsError, resolve_vars
 
 from reemote import run_waves
-from reemote.modules.files import files as files_module
 from reemote.roles import RemiVars, repo_remi
 from reemote.roles.repo_remi import REMI_KEY_IDS, RemiPlan, resolve_remi
-from reemote.rolevars import RoleVarsError, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 MAJOR = 9

@@ -45,9 +45,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.handlers import changed_hosts
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import scoped
 
 from reemote import run_waves
-from reemote.handlers import changed_hosts
 from reemote.roles import PhpOutputs, PhpVars, php
 from reemote.roles.php import (
     ANSIBLE_MANAGED,
@@ -88,8 +90,6 @@ from reemote.roles.php import (
     split_enablerepo,
     stray_configs,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import scoped
 from tests.simulated_host import SimulatedHost
 
 # Ubuntu 24.04 -> the vars/Ubuntu-24.yml PHP version (8.3). Every path below is

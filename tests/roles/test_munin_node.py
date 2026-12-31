@@ -48,10 +48,12 @@ the role has five of them (deviation D3).
 
 import pytest
 from pydantic import ValidationError
-
-from reemote import run_waves
 from reemote.core import Privilege
 from reemote.modules.files import files as files_module
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import CheckpointRequest, FactRequest
+
+from reemote import run_waves
 from reemote.roles import (
     MuninInstallPlugin,
     MuninNodeVars,
@@ -85,8 +87,6 @@ from reemote.roles.munin_node import (
     render_munin_node_conf,
     render_plugin_conf,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import CheckpointRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 #: The handler keeps ``restart_handler``'s default label; the notification is read

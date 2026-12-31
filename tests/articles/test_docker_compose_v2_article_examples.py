@@ -21,18 +21,9 @@ from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, Mock, call
 
 import pytest
-import yaml
-
 import reemote.modules.apt.apt as apt_module
 import reemote.modules.files.files as files_module
-from reemote import (
-    Host,
-    InventoryError,
-    OperationRequest,
-    run,
-    run_waves,
-    validate_inventory,
-)
+import yaml
 from reemote.commands import WaitTimeoutError
 from reemote.core import FactCache, OpContext
 from reemote.drivers import command_shell
@@ -41,6 +32,15 @@ from reemote.modules.docker_compose_v2 import (
     ComposeProjects,
     ComposeProjectServices,
     ComposeServiceExecCommand,
+)
+
+from reemote import (
+    Host,
+    InventoryError,
+    OperationRequest,
+    run,
+    run_waves,
+    validate_inventory,
 )
 from reemote.roles.docker import DOCKER_KEY_ID, derive_packages
 from tests.navigation import load_nav

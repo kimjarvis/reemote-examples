@@ -23,6 +23,8 @@ import sys
 from collections.abc import Generator
 from pathlib import Path
 
+from reemote.modules.files import FileContents, FileExists, FileLink
+
 from reemote import (
     Host,
     OperationRequest,
@@ -35,7 +37,6 @@ from reemote import (
     server,
     systemd,
 )
-from reemote.modules.files import FileContents, FileExists, FileLink
 
 _HERE = Path(__file__).resolve().parent
 if str(_HERE) not in sys.path:

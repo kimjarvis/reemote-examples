@@ -37,6 +37,8 @@ exports content and its stat row, and the systemctl arms the service state.
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import ActionRequest, CheckpointRequest
 
 from reemote import CommandError, run_waves
 from reemote.roles import NfsVars, nfs
@@ -53,8 +55,6 @@ from reemote.roles.nfs import (
     nfs_plan,
     render_exports,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import ActionRequest, CheckpointRequest
 from tests.simulated_host import SimulatedHost
 
 #: The exact shell the ``sudo=True`` action renders (no privilege section in the

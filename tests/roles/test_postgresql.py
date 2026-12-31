@@ -54,6 +54,7 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import RoleVarsError, resolve_vars
 
 from reemote import run_waves
 from reemote.roles import PostgresqlVars, postgresql, postgresql_data
@@ -70,7 +71,6 @@ from reemote.roles.postgresql import (
     resolve_data,
     resolve_plan,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 MAJOR = 9

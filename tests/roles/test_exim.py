@@ -62,9 +62,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.modules import apt, dnf, files, systemd
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import ActionRequest, CheckpointRequest, FactRequest
 
 from reemote import run_waves
-from reemote.modules import apt, dnf, files, systemd
 from reemote.roles import EximVars, exim
 from reemote.roles.exim import (
     DEBIAN_DIRECTIVES,
@@ -82,8 +84,6 @@ from reemote.roles.exim import (
     notifying_names,
     primary_line,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import ActionRequest, CheckpointRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 #: The two families' packaged paths, read from the table the role ships.

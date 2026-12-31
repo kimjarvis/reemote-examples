@@ -40,11 +40,18 @@ across passes, which is what makes the second pass a no-op.
 from datetime import UTC, datetime
 
 import pytest
-
 import reemote.modules.apt.apt as apt_module
 import reemote.modules.files.files as files_module
-from reemote import CommandError, run_waves
 from reemote.modules.server import LinuxDistribution
+from reemote.rolevars import resolve_vars
+from reemote.stages import (
+    ActionRequest,
+    CheckpointRequest,
+    ControlRequest,
+    FactRequest,
+)
+
+from reemote import CommandError, run_waves
 from reemote.roles import ContainerdVars, containerd
 from reemote.roles.containerd import (
     CGROUP_OFF,
@@ -58,13 +65,6 @@ from reemote.roles.containerd import (
     distribution_codename,
     distribution_segment,
     yum_segment,
-)
-from reemote.rolevars import resolve_vars
-from reemote.stages import (
-    ActionRequest,
-    CheckpointRequest,
-    ControlRequest,
-    FactRequest,
 )
 from tests.simulated_host import SimulatedHost
 

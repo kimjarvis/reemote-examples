@@ -41,6 +41,8 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import resolve_vars
+from reemote.stages import scoped
 
 from reemote import run_waves
 from reemote.roles import WireguardOutputs, WireguardVars, wireguard
@@ -55,8 +57,6 @@ from reemote.roles.wireguard import (
     notifying_names,
     peer_configs,
 )
-from reemote.rolevars import resolve_vars
-from reemote.stages import scoped
 from tests.simulated_host import SimulatedHost
 
 PROBE = "wg --help"

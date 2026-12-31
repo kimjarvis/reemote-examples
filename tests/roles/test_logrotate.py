@@ -32,6 +32,7 @@ from typing import Any, get_args
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import RoleVarsError, VarsSet, resolve_vars
 
 from reemote import InventoryEntry, run_waves
 from reemote.roles import LogrotateEntry, LogrotateVars, logrotate
@@ -48,7 +49,6 @@ from reemote.roles.logrotate import (
     render_conf,
     render_entry,
 )
-from reemote.rolevars import RoleVarsError, VarsSet, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 #: The drop-in path the role's ``ini_file``/``file`` pair manages, spelled the

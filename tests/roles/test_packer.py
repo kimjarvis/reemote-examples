@@ -31,10 +31,12 @@ restores the ``0755`` Packer's zip carries (deviation D5).
 from typing import Any
 
 import pytest
-
-from reemote import run_waves
 from reemote.core import Privilege
 from reemote.modules.files import files as files_module
+from reemote.rolevars import resolve_vars
+from reemote.stages import CheckpointRequest, FactRequest
+
+from reemote import run_waves
 from reemote.roles import PackerVars, packer
 from reemote.roles.packer import (
     APT_CACHE_VALID_TIME,
@@ -47,8 +49,6 @@ from reemote.roles.packer import (
     binary_path,
     packer_url,
 )
-from reemote.rolevars import resolve_vars
-from reemote.stages import CheckpointRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 ARCH = DEFAULT_ARCH

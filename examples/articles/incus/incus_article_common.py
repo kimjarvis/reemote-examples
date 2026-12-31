@@ -19,6 +19,8 @@ import sys
 from collections.abc import Callable, Generator
 from pathlib import Path
 
+from reemote.provision import incus as incus_provision
+
 from reemote import (
     CommandError,
     Host,
@@ -33,7 +35,6 @@ from reemote import (
     run_waves,
     validate_inventory,
 )
-from reemote.provision import incus as incus_provision
 
 INVENTORY_PATH = Path(__file__).resolve().parents[3] / "inventory.json"
 

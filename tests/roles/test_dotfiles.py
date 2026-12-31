@@ -33,9 +33,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.modules.server import Home
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import FactRequest, scoped
 
 from reemote import run_waves
-from reemote.modules.server import Home
 from reemote.roles import DotfilesVars, dotfiles
 from reemote.roles.dotfiles import (
     DEFAULT_FILES,
@@ -46,8 +48,6 @@ from reemote.roles.dotfiles import (
     DotfilesPlan,
     dotfiles_plan,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import FactRequest, scoped
 from tests.simulated_host import SimulatedHost
 
 #: The login home the ``fact(server.Home)`` barrier resolves to on every seed.

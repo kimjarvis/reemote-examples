@@ -16,6 +16,8 @@ from collections.abc import Callable, Coroutine, Generator
 from pathlib import Path
 from typing import Any
 
+from reemote.stages import StageItem
+
 from reemote import (
     ApplyReport,
     CommandError,
@@ -31,7 +33,6 @@ from reemote import (
     run_waves,
     validate_inventory,
 )
-from reemote.stages import StageItem
 
 INVENTORY_PATH = Path(__file__).resolve().parents[3] / "inventory.json"
 Deploy = Callable[[Host], Generator[OperationRequest]]

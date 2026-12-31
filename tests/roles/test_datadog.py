@@ -39,10 +39,11 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-
-from reemote import run_waves
 from reemote.modules.files import FindFiles
 from reemote.modules.files import files as files_module
+from reemote.rolevars import resolve_vars
+
+from reemote import run_waves
 from reemote.roles import DatadogVars, datadog
 from reemote.roles.datadog import (
     APT_KEY_FINGERPRINTS,
@@ -61,7 +62,6 @@ from reemote.roles.datadog import (
     USR_SHARE_KEYRING,
     YUM_REPO_SECTION,
 )
-from reemote.rolevars import resolve_vars
 from tests.simulated_host import SimulatedHost
 
 #: All nine armored key bodies the async factory fetches -- five apt, then four

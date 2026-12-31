@@ -48,9 +48,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.modules.server import Users
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import CheckpointRequest, FactRequest, scoped
 
 from reemote import run_waves
-from reemote.modules.server import Users
 from reemote.roles import SystemdVars, systemd
 from reemote.roles.systemd import (
     DEFAULT_UNIT_PATH,
@@ -65,8 +67,6 @@ from reemote.roles.systemd import (
     resolve_units,
     unit_owner,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import CheckpointRequest, FactRequest, scoped
 from tests.simulated_host import SimulatedHost
 
 #: The three units of the default configuration: a service that names a state,

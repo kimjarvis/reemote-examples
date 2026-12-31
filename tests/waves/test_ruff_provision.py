@@ -8,8 +8,6 @@ import subprocess
 
 import pytest
 from pydantic import ValidationError
-
-from reemote import CommandError, resolve_vars, run_waves
 from reemote.actions import Shell
 from reemote.hosts import Host
 from reemote.modules import apk, dnf, files, server, snap, systemd
@@ -17,6 +15,8 @@ from reemote.modules import ruff as ruff_module
 from reemote.provision.ruff import RuffProvisionVars
 from reemote.provision.ruff import provision as provision_wave
 from reemote.stages import ActionRequest, FactRequest
+
+from reemote import CommandError, resolve_vars, run_waves
 from tests.simulated_host import SimulatedHost
 
 provision_module = importlib.import_module("reemote.provision.ruff.provision")

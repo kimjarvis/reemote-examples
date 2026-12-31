@@ -46,6 +46,8 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import scoped
 
 from reemote import run_waves
 from reemote.roles import ApacheOutputs, ApacheVars, apache
@@ -66,8 +68,6 @@ from reemote.roles.apache import (
     render_vhosts,
     supports_httpd_ssl_gencerts,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import scoped
 from tests.simulated_host import SimulatedHost
 
 PROBE = "/usr/sbin/apache2 -v"

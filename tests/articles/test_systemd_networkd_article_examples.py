@@ -24,6 +24,14 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
+from reemote.modules.files.files import InstallCommand, InstallSpoolCommand
+from reemote.modules.systemd.systemd import SystemctlCommand
+from reemote.modules.systemd_networkd.systemd_networkd import (
+    NetworkctlCommand,
+    NetworkdFileInstallCommand,
+    NetworkdFileRemoveCommand,
+    NetworkdFileUploadCommand,
+)
 
 from reemote import (
     Host,
@@ -33,14 +41,6 @@ from reemote import (
     systemd,
     systemd_networkd,
     validate_inventory,
-)
-from reemote.modules.files.files import InstallCommand, InstallSpoolCommand
-from reemote.modules.systemd.systemd import SystemctlCommand
-from reemote.modules.systemd_networkd.systemd_networkd import (
-    NetworkctlCommand,
-    NetworkdFileInstallCommand,
-    NetworkdFileRemoveCommand,
-    NetworkdFileUploadCommand,
 )
 from tests.navigation import nav_entries
 from tests.simulated_host import SimulatedHost

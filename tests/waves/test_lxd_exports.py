@@ -7,8 +7,9 @@ import ast
 import importlib
 import pathlib
 
-import reemote
 import reemote.provision.lxd
+
+import reemote
 from reemote import provision
 
 

@@ -8,14 +8,14 @@ from types import SimpleNamespace
 
 import pytest
 from pydantic import ValidationError
-
-from reemote import CommandError, resolve_vars, run_waves
 from reemote.actions import WaitForConnection
 from reemote.hosts import Host, HostConnectionError
 from reemote.modules import apk, apt, dnf, openrc, server, systemd
 from reemote.provision.incus import IncusProvisionVars
 from reemote.provision.incus import provision as provision_wave
 from reemote.stages import ActionRequest, FactRequest
+
+from reemote import CommandError, resolve_vars, run_waves
 from tests.simulated_host import SimulatedHost
 
 provision_module = importlib.import_module("reemote.provision.incus.provision")

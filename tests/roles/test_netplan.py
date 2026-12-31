@@ -37,6 +37,7 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import resolve_vars
 
 from reemote import run_waves
 from reemote.roles import NetplanVars, netplan
@@ -55,7 +56,6 @@ from reemote.roles.netplan import (
     default_configuration,
     render_configuration,
 )
-from reemote.rolevars import resolve_vars
 from tests.simulated_host import SimulatedHost
 
 CONFIG_PATH = "/etc/netplan/ansible-config.yaml"

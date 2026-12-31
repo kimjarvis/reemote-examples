@@ -34,9 +34,11 @@ import json
 from typing import Any
 
 import pytest
+from reemote.modules.files import files as files_module
+from reemote.rolevars import resolve_vars
+from reemote.stages import ActionRequest, ControlRequest, FactRequest
 
 from reemote import run_waves
-from reemote.modules.files import files as files_module
 from reemote.roles import CaddyVars, caddy
 from reemote.roles.caddy import (
     CAPABILITY_SPEC,
@@ -57,8 +59,6 @@ from reemote.roles.caddy import (
     render_unit,
     version_command,
 )
-from reemote.rolevars import resolve_vars
-from reemote.stages import ActionRequest, ControlRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 VERSION = "2.8.4"

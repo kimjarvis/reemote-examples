@@ -41,14 +41,14 @@ nothing at all.
 """
 
 import pytest
-
-from reemote import run_waves
 from reemote.modules.files import File, FileLink
 from reemote.modules.files import files as files_module
 from reemote.modules.files.files import _install_spool_path
+from reemote.rolevars import resolve_vars
+
+from reemote import run_waves
 from reemote.roles import DrushVars, drush
 from reemote.roles.drush import DEFAULT_LAUNCHER_VERSION, PHAR_URL_TEMPLATE, phar_url
-from reemote.rolevars import resolve_vars
 from tests.simulated_host import SimulatedHost
 
 VERSION = DEFAULT_LAUNCHER_VERSION

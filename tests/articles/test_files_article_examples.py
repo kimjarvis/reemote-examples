@@ -19,8 +19,6 @@ from unittest.mock import AsyncMock, Mock
 
 import pytest
 from jinja2 import UndefinedError
-
-from reemote import Host, OperationRequest, files, run, validate_inventory
 from reemote.drivers import command_shell
 from reemote.hosts import CommandError
 from reemote.modules.files.files import (
@@ -32,6 +30,8 @@ from reemote.modules.files.files import (
     RemoveTreeCommand,
     _install_spool_path,
 )
+
+from reemote import Host, OperationRequest, files, run, validate_inventory
 from tests.navigation import nav_entries
 from tests.simulated_host import SimulatedHost
 

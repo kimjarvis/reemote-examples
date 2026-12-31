@@ -63,9 +63,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.modules import apt, dnf
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import ActionRequest, CheckpointRequest
 
 from reemote import CommandError, run_waves
-from reemote.modules import apt, dnf
 from reemote.roles import ClamavVars, ConfigChange, clamav
 from reemote.roles.clamav import (
     CLAMD_CONF,
@@ -96,8 +98,6 @@ from reemote.roles.clamav import (
     lineinfile_transform,
     notifying_names,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import ActionRequest, CheckpointRequest
 from tests.simulated_host import SimulatedHost
 
 #: The exact shell the ``sudo=True`` action renders (no privilege section in

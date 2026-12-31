@@ -86,6 +86,8 @@ from collections.abc import Generator
 from pathlib import Path
 from typing import Any
 
+from reemote.modules import systemd_journald as journald
+
 from reemote import (
     CommandError,
     Host,
@@ -99,7 +101,6 @@ from reemote import (
     run_waves,
     validate_inventory,
 )
-from reemote.modules import systemd_journald as journald
 from reemote.roles import JournaldVars, systemd_journald
 from reemote.roles.systemd_journald import DROPIN_NAME, TARGET_FAMILIES
 

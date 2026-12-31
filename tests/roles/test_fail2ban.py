@@ -30,6 +30,7 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import RoleVarsError, resolve_vars
 
 from reemote import run_waves
 from reemote.roles import ActionSetting, Fail2banVars, IniSetting, fail2ban
@@ -48,7 +49,6 @@ from reemote.roles.fail2ban import (
     mode_name,
     notifying_names,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 #: The sender the simulated host's ``os_fqdn`` seam answers with, and the

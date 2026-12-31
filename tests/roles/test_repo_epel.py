@@ -44,12 +44,12 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.modules.files import files as files_module
+from reemote.rolevars import RoleVarsError, resolve_vars
 
 from reemote import run_waves
-from reemote.modules.files import files as files_module
 from reemote.roles import EpelVars, repo_epel
 from reemote.roles.repo_epel import EPEL_KEY_IDS, EpelPlan, resolve_epel
-from reemote.rolevars import RoleVarsError, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 MAJOR = 9

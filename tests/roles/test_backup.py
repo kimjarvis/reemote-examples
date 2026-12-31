@@ -34,9 +34,10 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.core import Privilege
+from reemote.rolevars import RoleVarsError, resolve_vars
 
 from reemote import run_waves
-from reemote.core import Privilege
 from reemote.roles import BackupVars, backup
 from reemote.roles.backup import (
     CRON_NAME,
@@ -64,7 +65,6 @@ from reemote.roles.backup import (
     render_backup_script,
     render_exclude_file,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 UBUNTU_USER = "supervisor"

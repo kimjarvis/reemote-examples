@@ -58,11 +58,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
-
-from reemote import CommandError, resolve_vars, run_waves
 from reemote.core import Privilege
 from reemote.modules.files import files as files_module
 from reemote.modules.files.files import _unarchive_spool_path
+
+from reemote import CommandError, resolve_vars, run_waves
 from reemote.roles import SolrVars, solr
 from reemote.roles.solr import (
     DEPENDENCIES,

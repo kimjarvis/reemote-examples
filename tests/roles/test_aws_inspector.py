@@ -40,12 +40,12 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.modules.files import files as files_module
+from reemote.rolevars import RoleVarsError, resolve_vars
 
 from reemote import run_waves
-from reemote.modules.files import files as files_module
 from reemote.roles import AwsInspectorVars, aws_inspector
 from reemote.roles.aws_inspector import ENV_PATH, INIT_SCRIPT, render_agent_env
-from reemote.rolevars import RoleVarsError, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 INSTALLER_URL = "https://inspector-agent.amazonaws.com/linux/latest/install"

@@ -43,11 +43,13 @@ an ``absent`` entry removes an installed gem -- both under names that carry no
 
 import pytest
 from pydantic import ValidationError
-
-from reemote import run_waves
 from reemote.modules.apt import apt as apt_module
 from reemote.modules.files import files as files_module
 from reemote.modules.server import LinuxDistribution
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import CheckpointRequest, ControlRequest, FactRequest
+
+from reemote import run_waves
 from reemote.roles import FluentdVars, fluentd
 from reemote.roles.fluentd import (
     APT_REPO_NAME,
@@ -76,8 +78,6 @@ from reemote.roles.fluentd import (
     plugin_specs,
     render_td_agent_conf,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import CheckpointRequest, ControlRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 #: The handler keeps ``restart_handler``'s default label, formatted with the

@@ -7,11 +7,11 @@ import importlib
 
 import pytest
 from pydantic import ValidationError
-
-from reemote import resolve_vars, run_waves
 from reemote.hosts import Host
 from reemote.provision.hardware import HardwareProvisionVars
 from reemote.provision.hardware import provision as provision_wave
+
+from reemote import resolve_vars, run_waves
 from tests.simulated_host import SimulatedHost
 
 provision_module = importlib.import_module("reemote.provision.hardware.provision")

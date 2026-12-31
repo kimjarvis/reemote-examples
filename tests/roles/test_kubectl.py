@@ -44,9 +44,10 @@ import hashlib
 from typing import Any
 
 import pytest
+from reemote.modules.files import files as files_module
+from reemote.rolevars import resolve_vars
 
 from reemote import run_waves
-from reemote.modules.files import files as files_module
 from reemote.roles import KubectlChecksum, KubectlVars, kubectl
 from reemote.roles.kubectl import (
     ARCH_MAP,
@@ -60,7 +61,6 @@ from reemote.roles.kubectl import (
     privilege_kwargs,
     resolve_checksum,
 )
-from reemote.rolevars import resolve_vars
 from tests.simulated_host import SimulatedHost
 
 INSTALL_DIR = "/usr/local/bin"

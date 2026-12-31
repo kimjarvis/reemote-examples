@@ -69,13 +69,13 @@ from types import MappingProxyType
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict
-
-from reemote import Shell, changed_hosts, format_waves, resolve_vars, run_waves
 from reemote.core import op
 from reemote.hosts import Host
 from reemote.modules import files, server
 from reemote.rolevars import VarsSet
 from reemote.stages import Deploy, StageItem, act, checkpoint, fact, scoped
+
+from reemote import Shell, changed_hosts, format_waves, resolve_vars, run_waves
 
 INVENTORY = [
     {

@@ -157,6 +157,8 @@ from collections.abc import Generator
 from pathlib import Path
 from typing import Any
 
+from reemote.modules import selinux
+
 from reemote import (
     CommandError,
     Host,
@@ -175,7 +177,6 @@ from reemote import (
     scoped,
     validate_inventory,
 )
-from reemote.modules import selinux
 from reemote.roles import HaproxyVars, haproxy
 from reemote.roles.haproxy import CONFIG_FILE, FAMILIES, PACKAGE
 

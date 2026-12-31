@@ -20,8 +20,9 @@ import asyncio
 import sys
 from pathlib import Path
 
-from reemote import Host, apt, dnf, files, fluent_bit, gather_fact, op
 from reemote.modules.server import LinuxDistribution
+
+from reemote import Host, apt, dnf, files, fluent_bit, gather_fact, op
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fluent_bit_article_common import (

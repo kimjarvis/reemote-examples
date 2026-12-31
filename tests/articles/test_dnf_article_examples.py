@@ -19,11 +19,11 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
-
-from reemote import CommandError, dnf, run, validate_inventory
 from reemote.modules.files import files as files_module
 from reemote.modules.files.files import InstallCommand, InstallValidateCommand
 from reemote.modules.systemd.systemd import SystemctlCommand
+
+from reemote import CommandError, dnf, run, validate_inventory
 from tests.navigation import load_nav
 from tests.simulated_host import SimulatedHost
 

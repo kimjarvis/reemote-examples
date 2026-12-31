@@ -37,10 +37,12 @@ composing deploy would, and reads the returned dataclass back.
 """
 
 import pytest
-
 import reemote.modules.files.files as files_module
-from reemote import run_waves
 from reemote.modules.server import LinuxDistribution
+from reemote.rolevars import resolve_vars
+from reemote.stages import CheckpointRequest, FactRequest, scoped
+
+from reemote import run_waves
 from reemote.roles import PhpVersionsOutputs, PhpVersionsVars, php_versions
 from reemote.roles.php_versions import (
     DEPENDENCY_PACKAGES,
@@ -51,8 +53,6 @@ from reemote.roles.php_versions import (
     purge_packages,
     resolve_plan,
 )
-from reemote.rolevars import resolve_vars
-from reemote.stages import CheckpointRequest, FactRequest, scoped
 from tests.simulated_host import SimulatedHost
 
 SOURCES_PATH = "/etc/apt/sources.list.d/ondrej-php-noble.sources"

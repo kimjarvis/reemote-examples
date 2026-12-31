@@ -14,11 +14,12 @@ import asyncio
 from collections.abc import Generator
 from typing import Any
 
-from reemote import Shell, format_waves, run_waves
 from reemote.core import op
 from reemote.hosts import Host
 from reemote.modules import files, server
 from reemote.stages import Deploy, StageItem, act, fact
+
+from reemote import Shell, format_waves, run_waves
 
 INVENTORY = [
     {

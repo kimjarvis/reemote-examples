@@ -41,6 +41,8 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import scoped
 
 from reemote import CommandError, run_waves
 from reemote.roles import FirewallVars, firewall
@@ -53,8 +55,6 @@ from reemote.roles.firewall import (
     ForwardedPort,
     render_firewall_script,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import scoped
 from tests.simulated_host import SimulatedHost
 
 FLUSH = "sudo iptables -F"

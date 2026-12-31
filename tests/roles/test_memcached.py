@@ -42,6 +42,8 @@ notification paths the companion and the install each own.
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import CheckpointRequest, FactRequest
 
 from reemote import run_waves
 from reemote.roles import MemcachedVars, memcached
@@ -56,8 +58,6 @@ from reemote.roles.memcached import (
     memcached_plan,
     render_memcached_conf,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import CheckpointRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 #: The handler request keeps ``restart_handler``'s default label, not a name of

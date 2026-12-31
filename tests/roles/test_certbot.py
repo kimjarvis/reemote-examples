@@ -33,6 +33,7 @@ sees exactly what the role's cleanup chain saw.
 from typing import Any
 
 import pytest
+from reemote.rolevars import resolve_vars
 
 from reemote import CommandError, run_waves
 from reemote.roles import Cert, CertbotVars, certbot
@@ -56,7 +57,6 @@ from reemote.roles.certbot import (
     resolve_package,
     ubuntu_release,
 )
-from reemote.rolevars import resolve_vars
 from tests.simulated_host import SimulatedHost
 
 SCRIPT = "certbot"

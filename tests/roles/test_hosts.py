@@ -42,6 +42,7 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import RoleVarsError, resolve_vars
 
 from reemote import run_waves
 from reemote.roles import HostsEntry, HostsVars, hosts
@@ -58,7 +59,6 @@ from reemote.roles.hosts import (
     resolve_hosts,
     short_hostname,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 TARGET = "web1.example.com"

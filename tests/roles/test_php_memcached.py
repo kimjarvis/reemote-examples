@@ -56,9 +56,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.core import Privilege
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import scoped
 
 from reemote import CommandError, run_waves
-from reemote.core import Privilege
 from reemote.roles import PhpMemcachedVars, php_memcached
 from reemote.roles.php_memcached import (
     CRB_ENABLE_COMMAND,
@@ -68,8 +70,6 @@ from reemote.roles.php_memcached import (
     crb_enabled,
     split_enablerepo,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import scoped
 from tests.simulated_host import SimulatedHost
 
 INSTALL_DEBIAN = "Install PHP Memcached extension (Debian)."

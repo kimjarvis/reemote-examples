@@ -20,7 +20,6 @@ import json
 import sys
 from pathlib import Path
 
-from reemote import Host, Shell, gather_action, gather_fact
 from reemote.modules.fluent_bit import (
     FluentBitBufferStats,
     FluentBitConfigCheck,
@@ -28,6 +27,8 @@ from reemote.modules.fluent_bit import (
     FluentBitVersion,
 )
 from reemote.modules.systemd import SystemdServiceEnabled, SystemdServiceState
+
+from reemote import Host, Shell, gather_action, gather_fact
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fluent_bit_article_common import load_inventory, parser

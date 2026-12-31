@@ -65,9 +65,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.core import Privilege
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import scoped
 
 from reemote import run_waves
-from reemote.core import Privilege
 from reemote.roles import PhpRedisVars, php_redis
 from reemote.roles.php_redis import (
     DEBIAN_PACKAGE,
@@ -86,8 +88,6 @@ from reemote.roles.php_redis import (
     resolve_redis,
     split_enablerepo,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import scoped
 from tests.simulated_host import SimulatedHost
 
 INSTALL_DEBIAN = "Install PhpRedis extension (Debian)."

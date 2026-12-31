@@ -22,6 +22,8 @@ import json
 import sys
 from pathlib import Path
 
+from reemote.provision import caddy as caddy_provision
+
 from reemote import (
     CaddyConfigValidation,
     CaddyServiceEnabled,
@@ -32,7 +34,6 @@ from reemote import (
     resolve_vars,
     run_waves,
 )
-from reemote.provision import caddy as caddy_provision
 
 _HERE = Path(__file__).resolve().parent
 if str(_HERE) not in sys.path:

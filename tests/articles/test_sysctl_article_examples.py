@@ -24,8 +24,6 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
-
-from reemote import OperationRequest, run, sysctl, sysctl_d, validate_inventory
 from reemote.modules.files.files import InstallCommand, InstallSpoolCommand
 from reemote.modules.sysctl.sysctl import (
     SysctlFileInstallCommand,
@@ -40,6 +38,8 @@ from reemote.modules.sysctl_d.sysctl_d import (
     SysctlDFileUploadCommand,
     SysctlDReloadCommand,
 )
+
+from reemote import OperationRequest, run, sysctl, sysctl_d, validate_inventory
 from tests.navigation import nav_entries
 from tests.simulated_host import SimulatedHost
 

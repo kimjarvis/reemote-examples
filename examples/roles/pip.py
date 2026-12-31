@@ -139,6 +139,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from reemote.modules import apt
+
 from reemote import (
     ApplyReport,
     CommandError,
@@ -159,7 +161,6 @@ from reemote import (
 # The pip module is aliased because ``pip`` already names the role below -- the
 # same collision the role's own source resolves with ``pip_mod``.
 from reemote import pip as pip_ops
-from reemote.modules import apt
 from reemote.roles import PipVars, pip
 from reemote.roles.pip import derive_executable, pip_executable_for, pip_spec
 

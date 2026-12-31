@@ -41,9 +41,11 @@ elevated, so the block reads back as in place.
 """
 
 import pytest
+from reemote.modules.server import Users
+from reemote.rolevars import resolve_vars
+from reemote.stages import CheckpointRequest, FactRequest
 
 from reemote import run_waves
-from reemote.modules.server import Users
 from reemote.roles import UserSpec, UsersVars, users
 from reemote.roles.users import (
     BLOCK_BEGIN,
@@ -52,8 +54,6 @@ from reemote.roles.users import (
     profile_block_transform,
     users_plan,
 )
-from reemote.rolevars import resolve_vars
-from reemote.stages import CheckpointRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 ALICE_KEY = "ssh-ed25519 AAAAC3NzaC1lZD1yYWxpY2UgYWxpY2UubGFwdG9w"

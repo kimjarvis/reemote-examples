@@ -12,6 +12,8 @@ import types
 from pathlib import Path
 
 import pytest
+from reemote.core import FactCache, OpContext
+from reemote.drivers import LogEntry
 
 from reemote import (
     ApplyReport,
@@ -27,8 +29,6 @@ from reemote import (
     systemd,
     validate_inventory,
 )
-from reemote.core import FactCache, OpContext
-from reemote.drivers import LogEntry
 from tests.navigation import nav_entries
 from tests.simulated_host import SimulatedHost
 

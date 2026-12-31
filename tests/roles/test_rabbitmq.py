@@ -41,9 +41,11 @@ changed on every run too, faithfully).
 from typing import Any
 
 import pytest
-
 import reemote.modules.apt.apt as apt_module
 import reemote.modules.files.files as files_module
+from reemote.rolevars import resolve_vars
+from reemote.stages import CheckpointRequest, ControlRequest, FactRequest
+
 from reemote import run_waves
 from reemote.roles import RabbitmqVars, rabbitmq
 from reemote.roles.rabbitmq import (
@@ -60,8 +62,6 @@ from reemote.roles.rabbitmq import (
     rabbitmq_plan,
     rpm_identity,
 )
-from reemote.rolevars import resolve_vars
-from reemote.stages import CheckpointRequest, ControlRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 RPM_URL = (

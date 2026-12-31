@@ -38,9 +38,10 @@ its first yield and records nothing at all.
 """
 
 import pytest
+from reemote.modules.files import FileExists
+from reemote.rolevars import resolve_vars
 
 from reemote import run_waves
-from reemote.modules.files import FileExists
 from reemote.roles import RustupVars, rustup
 from reemote.roles.rustup import (
     CARGO_BIN,
@@ -52,7 +53,6 @@ from reemote.roles.rustup import (
     UBUNTU_PACKAGES,
     UBUNTU_REQUIREMENTS,
 )
-from reemote.rolevars import resolve_vars
 from tests.simulated_host import SimulatedHost
 
 #: The crates/toolchain rustup name a fresh pass converges, as the simulated

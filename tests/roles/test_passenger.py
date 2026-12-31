@@ -49,12 +49,14 @@ import hashlib
 from typing import Any
 
 import pytest
-
 import reemote.modules.files.files as files_module
-from reemote import run_waves
 from reemote.core import Privilege
 from reemote.modules import hardware
 from reemote.modules.server import LinuxDistribution
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import CheckpointRequest, ControlRequest, FactRequest
+
+from reemote import run_waves
 from reemote.roles import PassengerVars, passenger
 from reemote.roles.passenger import (
     APT_FILENAME,
@@ -79,8 +81,6 @@ from reemote.roles.passenger import (
     render_nginx_conf,
     render_passenger_vhost,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import CheckpointRequest, ControlRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 SOURCES_DIR = "/etc/apt/sources.list.d"

@@ -19,12 +19,12 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
-
-from reemote import CommandError, Host, Shell, fluent_bit, run, validate_inventory
 from reemote.modules.apt.apt import AptUpdateCommand
 from reemote.modules.files.files import InstallCommand, InstallValidateCommand
 from reemote.modules.fluent_bit.fluent_bit import FluentBitPackageCommand
 from reemote.modules.systemd.systemd import SystemctlCommand
+
+from reemote import CommandError, Host, Shell, fluent_bit, run, validate_inventory
 from tests.navigation import nav_entries
 from tests.simulated_host import SimulatedHost
 

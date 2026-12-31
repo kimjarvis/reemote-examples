@@ -23,13 +23,13 @@ from collections.abc import Generator
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict
-
-from reemote import Shell, format_waves, resolve_vars, run_waves
 from reemote.core import op
 from reemote.hosts import Host
 from reemote.modules import files, server
 from reemote.rolevars import VarsSet
 from reemote.stages import Deploy, StageItem, act, fact
+
+from reemote import Shell, format_waves, resolve_vars, run_waves
 
 INVENTORY = [
     {

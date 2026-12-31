@@ -18,11 +18,12 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import Shell
 from reemote.core import op
 from reemote.hosts import Host
 from reemote.modules import files
 from reemote.stages import Deploy, StageItem, act
+
+from reemote import Shell
 
 #: The two files the wave writes, matching the greeting example.
 GREETING_DEST = "/tmp/reemote-hello.txt"

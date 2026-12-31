@@ -5,11 +5,11 @@
 
 import pytest
 from pydantic import ValidationError
-
-from reemote import resolve_vars, run_waves
 from reemote.hosts import Host
 from reemote.provision.files import FilesProvisionVars
 from reemote.provision.files import provision as provision_wave
+
+from reemote import resolve_vars, run_waves
 from tests.simulated_host import SimulatedHost
 
 PROVISION_ROLE = "files.provision"

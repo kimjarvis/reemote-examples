@@ -6,8 +6,6 @@
 import importlib
 
 import pytest
-
-from reemote import OperationRequest
 from reemote.drivers import ApplyReport
 from reemote.rolevars import VarsSet
 from reemote.stages import (
@@ -16,6 +14,8 @@ from reemote.stages import (
     ControlRequest,
     FactRequest,
 )
+
+from reemote import OperationRequest
 from tests.simulated_host import SimulatedHost
 
 WAVE_NAMES = [

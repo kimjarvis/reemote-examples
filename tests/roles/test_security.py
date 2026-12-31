@@ -62,10 +62,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
-
-from reemote import run_waves
 from reemote.hosts import CommandError
 from reemote.modules.files.files import _install_spool_path
+from reemote.rolevars import RoleVarsError, resolve_vars
+
+from reemote import run_waves
 from reemote.roles import SecurityVars, security
 from reemote.roles.security import (
     ALLOW_GROUPS_NAME,
@@ -109,7 +110,6 @@ from reemote.roles.security import (
     sshd_edit_name,
     sudoers_edit_name,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 #: The two spools the role's ``validate:`` commands run against, so a test can

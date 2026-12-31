@@ -18,13 +18,14 @@ import json
 import sys
 from pathlib import Path
 
-from reemote import Host, gather_fact
 from reemote.modules.incus import (
     IncusInstances,
     IncusNetworks,
     IncusProfiles,
     IncusStoragePools,
 )
+
+from reemote import Host, gather_fact
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from incus_article_common import load_inventory, parser, privilege_kwargs

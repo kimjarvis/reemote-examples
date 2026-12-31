@@ -51,9 +51,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.core import Privilege
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import scoped
 
 from reemote import run_waves
-from reemote.core import Privilege
 from reemote.roles import PhpPgsqlVars, php_pgsql
 from reemote.roles.php_pgsql import (
     DEBIAN_PACKAGE,
@@ -66,8 +68,6 @@ from reemote.roles.php_pgsql import (
     resolve_pgsql,
     split_enablerepo,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import scoped
 from tests.simulated_host import SimulatedHost
 
 INSTALL_DEBIAN = "Install PHP PostgreSQL dependencies (Debian)."

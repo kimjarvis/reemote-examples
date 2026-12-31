@@ -19,6 +19,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from reemote.drivers import LogEntry
 
 from reemote import (
     ApplyReport,
@@ -36,7 +37,6 @@ from reemote import (
     systemd,
     validate_inventory,
 )
-from reemote.drivers import LogEntry
 from tests.navigation import nav_entries
 from tests.simulated_host import SimulatedHost
 

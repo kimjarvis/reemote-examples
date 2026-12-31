@@ -12,11 +12,12 @@ incus controls) and the remaining daemon probes plan their steps without IO.
 
 import importlib
 
-from reemote import resolve_vars, run_waves
 from reemote.actions import Shell, WaitForConnection
 from reemote.provision.incus import IncusProvisionVars
 from reemote.provision.incus import provision as provision_wave
 from reemote.stages import ActionRequest, ControlRequest
+
+from reemote import resolve_vars, run_waves
 from tests.simulated_host import SimulatedHost
 
 provision_module = importlib.import_module("reemote.provision.incus.provision")

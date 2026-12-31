@@ -31,6 +31,7 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import RoleVarsError, resolve_vars
 
 from reemote import run_waves
 from reemote.roles import TailscaleOutputs, TailscaleVars, tailscale
@@ -39,7 +40,6 @@ from reemote.roles.tailscale import (
     repository_segment,
     ubuntu_codename,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 # The role's stable request names -- the notification channel, and the labels a

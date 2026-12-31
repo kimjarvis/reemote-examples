@@ -24,16 +24,6 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
-
-from reemote import (
-    CommandError,
-    Host,
-    OperationRequest,
-    files,
-    nftables,
-    run,
-    validate_inventory,
-)
 from reemote.modules.apt.apt import AptInstallCommand
 from reemote.modules.dnf.dnf import DnfInstallCommand
 from reemote.modules.files.files import (
@@ -49,6 +39,16 @@ from reemote.modules.nftables.nftables import (
     NftablesRulesetCommand,
     NftablesSetCommand,
     NftablesTableCommand,
+)
+
+from reemote import (
+    CommandError,
+    Host,
+    OperationRequest,
+    files,
+    nftables,
+    run,
+    validate_inventory,
 )
 from tests.navigation import nav_entries
 from tests.simulated_host import SimulatedHost

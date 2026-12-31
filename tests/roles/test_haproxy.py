@@ -52,11 +52,13 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
-
-from reemote import run_waves
 from reemote.hosts import CommandError
 from reemote.modules import apt, dnf, files, systemd
 from reemote.modules.files.files import _install_spool_path
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import ActionRequest, CheckpointRequest, FactRequest
+
+from reemote import run_waves
 from reemote.roles import HaproxyVars, haproxy
 from reemote.roles.haproxy import (
     CONFIG_CHECKPOINT,
@@ -81,8 +83,6 @@ from reemote.roles.haproxy import (
     render_config,
     version_compare,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import ActionRequest, CheckpointRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 #: The handler request name ``restart_handler`` generates for the unit.

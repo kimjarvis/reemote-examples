@@ -47,6 +47,8 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import ActionRequest, CheckpointRequest
 
 from reemote import run_waves
 from reemote.roles import JournaldVars, systemd_journald
@@ -60,8 +62,6 @@ from reemote.roles.systemd_journald import (
     journal_dir,
     tmpfiles_command,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import ActionRequest, CheckpointRequest
 from tests.simulated_host import SimulatedHost
 
 #: The request names of wave 0, in body order.

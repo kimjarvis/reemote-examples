@@ -40,10 +40,12 @@ creates its parent and the content-idempotent write converges on the second pass
 """
 
 import pytest
-
-from reemote import run_waves
 from reemote.modules.server import LinuxDistribution
 from reemote.modules.systemd import SystemdUnitFiles
+from reemote.rolevars import resolve_vars
+from reemote.stages import CheckpointRequest, FactRequest
+
+from reemote import run_waves
 from reemote.roles import NtpVars, ntp
 from reemote.roles.ntp import (
     DEBIAN_11_VARS,
@@ -55,8 +57,6 @@ from reemote.roles.ntp import (
     render_ntp_conf,
     select_vars_table,
 )
-from reemote.rolevars import resolve_vars
-from reemote.stages import CheckpointRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 NTP_CONF = "/etc/ntpsec/ntp.conf"

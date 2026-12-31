@@ -52,9 +52,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.modules.server import LinuxDistribution
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import CheckpointRequest, FactRequest
 
 from reemote import run_waves
-from reemote.modules.server import LinuxDistribution
 from reemote.roles import RedisVars, redis
 from reemote.roles.redis import (
     CONF_DIR_MODES,
@@ -78,8 +80,6 @@ from reemote.roles.redis import (
     redis_target,
     render_redis_conf,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import CheckpointRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 #: The handler request keeps ``restart_handler``'s default label, not a name of

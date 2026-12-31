@@ -50,13 +50,21 @@ import subprocess
 from typing import Any
 
 import pytest
-from pydantic import ValidationError
-
 import reemote.modules.apt.apt as apt_module
 import reemote.modules.files.files as files_module
-from reemote import CommandError, run_waves
+from pydantic import ValidationError
 from reemote.modules.files import FileExists
 from reemote.modules.hardware import DefaultIpv4Address
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import (
+    ActionRequest,
+    CheckpointRequest,
+    ControlRequest,
+    FactRequest,
+    scoped,
+)
+
+from reemote import CommandError, run_waves
 from reemote.roles import (
     KubernetesOutputs,
     KubernetesPackage,
@@ -85,14 +93,6 @@ from reemote.roles.kubernetes import (
     kubeadm_init_command,
     render_apt_preferences,
     weave_probe_command,
-)
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import (
-    ActionRequest,
-    CheckpointRequest,
-    ControlRequest,
-    FactRequest,
-    scoped,
 )
 from tests.simulated_host import SimulatedHost
 

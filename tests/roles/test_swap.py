@@ -46,6 +46,7 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import RoleVarsError, resolve_vars
 
 from reemote import CommandError, run_waves
 from reemote.roles import swap
@@ -56,7 +57,6 @@ from reemote.roles.swap import (
     dd_command,
     existing_size_mb,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 SWAP_PATH = "/swapfile"

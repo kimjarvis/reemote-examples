@@ -18,10 +18,10 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-
-from reemote import Host, Shell, run, run_waves, validate_inventory
 from reemote.modules.dnf.dnf import DnfInstallCommand
 from reemote.modules.systemd.systemd import SystemctlCommand
+
+from reemote import Host, Shell, run, run_waves, validate_inventory
 from tests.navigation import nav_entries
 from tests.simulated_host import SimulatedHost
 

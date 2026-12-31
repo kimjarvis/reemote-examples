@@ -45,6 +45,8 @@ the main config, the program config and the unit file each own.
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import CheckpointRequest, FactRequest
 
 from reemote import run_waves
 from reemote.roles import SupervisorVars, supervisor
@@ -69,8 +71,6 @@ from reemote.roles.supervisor import (
     render_unit_conf,
     supervisor_plan,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import CheckpointRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 #: The handler request keeps ``restart_handler``'s default label, not a name of

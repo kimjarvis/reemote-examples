@@ -18,6 +18,8 @@ import types
 from pathlib import Path
 
 import pytest
+from reemote.modules.files import FileExists
+from reemote.stages import Barrier
 
 from reemote import (
     Host,
@@ -31,9 +33,7 @@ from reemote import (
     rustup,
     validate_inventory,
 )
-from reemote.modules.files import FileExists
 from reemote.roles.rustup import CARGO_BIN, RUSTUP_BIN
-from reemote.stages import Barrier
 from tests.navigation import nav_entries
 from tests.simulated_host import SimulatedHost
 

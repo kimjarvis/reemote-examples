@@ -19,9 +19,10 @@ import sys
 from collections.abc import Generator
 from pathlib import Path
 
-from reemote import Host, changed_hosts
 from reemote.handlers import service_handler
 from reemote.stages import StageItem, checkpoint
+
+from reemote import Host, changed_hosts
 
 _HERE = Path(__file__).resolve().parent
 if str(_HERE) not in sys.path:

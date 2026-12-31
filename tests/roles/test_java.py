@@ -31,9 +31,11 @@ D1) skips on the second apply.
 """
 
 import pytest
+from reemote.modules.server import LinuxDistribution
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import CheckpointRequest, FactRequest
 
 from reemote import run_waves
-from reemote.modules.server import LinuxDistribution
 from reemote.roles import JavaVars, java
 from reemote.roles.java import (
     AMAZON_JAVA_PACKAGES,
@@ -47,8 +49,6 @@ from reemote.roles.java import (
     render_java_home,
     ubuntu_major,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import CheckpointRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 JAVA_HOME = "/usr/lib/jvm/java-21-openjdk-amd64"

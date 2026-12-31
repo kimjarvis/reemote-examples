@@ -34,6 +34,7 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import RoleVarsError, resolve_vars
 
 from reemote import run_waves
 from reemote.roles import PipPackage, PipVars, pip
@@ -44,7 +45,6 @@ from reemote.roles.pip import (
     pip_plan,
     pip_spec,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 MINOR = 12

@@ -22,9 +22,9 @@ import types
 from pathlib import Path
 
 import pytest
+from reemote.drivers import ApplyReport, LogEntry
 
 from reemote import Host, OperationRequest, apk, files, op, openrc, validate_inventory
-from reemote.drivers import ApplyReport, LogEntry
 from tests.simulated_host import SimulatedHost
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent

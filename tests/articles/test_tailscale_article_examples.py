@@ -26,15 +26,6 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
-
-from reemote import (
-    Host,
-    OperationRequest,
-    apt,
-    dnf,
-    run,
-    validate_inventory,
-)
 from reemote.core import OperationError
 from reemote.modules.apt.apt import AptInstallCommand
 from reemote.modules.dnf.dnf import DnfInstallCommand
@@ -52,6 +43,15 @@ from reemote.modules.wireguard.wireguard import (
     WireguardInstallCommand,
     WireguardKeypairCommand,
     WireguardServiceCommand,
+)
+
+from reemote import (
+    Host,
+    OperationRequest,
+    apt,
+    dnf,
+    run,
+    validate_inventory,
 )
 from tests.navigation import nav_entries
 from tests.simulated_host import SimulatedHost

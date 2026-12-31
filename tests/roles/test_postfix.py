@@ -52,9 +52,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.modules import apt, dnf, files, systemd
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import ActionRequest, CheckpointRequest, FactRequest
 
 from reemote import run_waves
-from reemote.modules import apt, dnf, files, systemd
 from reemote.roles import PostfixVars, postfix
 from reemote.roles.postfix import (
     CONFIG_FILE,
@@ -71,8 +73,6 @@ from reemote.roles.postfix import (
     lineinfile_transform,
     notifying_names,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import ActionRequest, CheckpointRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 #: The handler request name ``restart_handler`` generates for the unit.

@@ -186,6 +186,8 @@ from collections.abc import Generator
 from pathlib import Path
 from typing import Any
 
+from reemote.modules import dnf, selinux
+
 from reemote import (
     CommandError,
     Host,
@@ -206,7 +208,6 @@ from reemote import (
     systemd,
     validate_inventory,
 )
-from reemote.modules import dnf, selinux
 from reemote.roles import JavaVars, SolrVars, java, solr
 from reemote.roles.solr import TARGET_FAMILIES, solr_plan
 

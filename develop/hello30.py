@@ -47,6 +47,11 @@ from collections.abc import Generator
 from pathlib import Path
 from typing import Any
 
+from reemote.core import op
+from reemote.hosts import Host
+from reemote.modules import files
+from reemote.stages import Deploy, StageItem
+
 from reemote import (
     CommandError,
     HostConnectionError,
@@ -57,10 +62,6 @@ from reemote import (
     run_waves,
     validate_inventory,
 )
-from reemote.core import op
-from reemote.hosts import Host
-from reemote.modules import files
-from reemote.stages import Deploy, StageItem
 
 #: The two files the example writes, matching the greeting example.
 GREETING_DEST = "/tmp/reemote-hello.txt"

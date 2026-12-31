@@ -18,10 +18,10 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
-
-from reemote import Host, OperationRequest, run, uv, validate_inventory
 from reemote.modules.files.files import RemoveTreeCommand
 from reemote.modules.snap.snap import SnapInstallCommand
+
+from reemote import Host, OperationRequest, run, uv, validate_inventory
 from tests.navigation import nav_entries
 from tests.simulated_host import SimulatedHost
 

@@ -30,12 +30,12 @@ the second apply and the RedHat install converges on the ``DnfPackages`` fact.
 """
 
 import pytest
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import CheckpointRequest, FactRequest
 
 from reemote import run_waves
 from reemote.roles import GitVars, git
 from reemote.roles.git import APT_CACHE_VALID_TIME, TARGET_FAMILIES
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import CheckpointRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 UBUNTU_NAME = "Ensure git is installed"

@@ -43,6 +43,8 @@ import json
 from typing import Any
 
 import pytest
+from reemote.modules.files import files as files_module
+from reemote.rolevars import resolve_vars
 
 from reemote import (
     ActionRequest,
@@ -50,7 +52,6 @@ from reemote import (
     FactRequest,
     run_waves,
 )
-from reemote.modules.files import files as files_module
 from reemote.roles import NodeExporterVars, node_exporter
 from reemote.roles.node_exporter import (
     DOWNLOAD_BASE,
@@ -63,7 +64,6 @@ from reemote.roles.node_exporter import (
     parse_release_tag,
     render_unit,
 )
-from reemote.rolevars import resolve_vars
 from tests.simulated_host import SimulatedHost
 
 VERSION = "1.8.2"

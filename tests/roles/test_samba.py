@@ -41,9 +41,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.core import Privilege
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import scoped
 
 from reemote import roles, run_waves
-from reemote.core import Privilege
 from reemote.roles import SambaVars, samba
 from reemote.roles.samba import (
     DAEMONS,
@@ -56,8 +58,6 @@ from reemote.roles.samba import (
     samba_daemon,
     samba_packages,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import scoped
 from tests.simulated_host import SimulatedHost
 
 # The upstream task name of the service task, kept verbatim; the two install

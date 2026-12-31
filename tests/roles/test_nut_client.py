@@ -54,9 +54,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.modules import apt, dnf, files, systemd
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import ActionRequest, CheckpointRequest, FactRequest
 
 from reemote import run_waves
-from reemote.modules import apt, dnf, files, systemd
 from reemote.roles import NutClientVars, nut_client
 from reemote.roles.nut_client import (
     CONFIG_MODE,
@@ -80,8 +82,6 @@ from reemote.roles.nut_client import (
     monitor_line,
     notifying_names,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import ActionRequest, CheckpointRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 #: The handler request name ``restart_handler`` generates for each family's unit.

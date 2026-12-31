@@ -7,13 +7,13 @@ import importlib
 
 import pytest
 from pydantic import ValidationError
-
-from reemote import resolve_vars, run_waves
 from reemote.hosts import Host
 from reemote.modules import apt, dnf, files
 from reemote.provision.pam_u2f import PamU2fProvisionVars
 from reemote.provision.pam_u2f import provision as provision_wave
 from reemote.stages import FactRequest
+
+from reemote import resolve_vars, run_waves
 from tests.simulated_host import SimulatedHost
 
 provision_module = importlib.import_module("reemote.provision.pam_u2f.provision")

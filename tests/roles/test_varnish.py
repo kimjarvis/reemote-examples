@@ -38,10 +38,12 @@ targets interleave through the shared waves; the Alpine host appears nowhere.
 """
 
 import pytest
-
 import reemote.modules.apt.apt as apt_module
-from reemote import run_waves
 from reemote.modules.server import LinuxDistribution
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import CheckpointRequest, FactRequest
+
+from reemote import run_waves
 from reemote.roles import VarnishVars, varnish
 from reemote.roles.varnish import (
     ADD_YUM_REPO,
@@ -74,8 +76,6 @@ from reemote.roles.varnish import (
     version_compare,
     version_operands,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import CheckpointRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 SOURCES_PATH = "/etc/apt/sources.list.d/varnishcache_varnish76.sources"

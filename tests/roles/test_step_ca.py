@@ -31,9 +31,10 @@ import json
 from typing import Any
 
 import pytest
+from reemote.modules.files import files as files_module
+from reemote.rolevars import resolve_vars
 
 from reemote import CheckpointRequest, ControlRequest, run_waves
-from reemote.modules.files import files as files_module
 from reemote.roles import StepCaVars, step_ca
 from reemote.roles.step_ca import (
     CA_RELEASE_API_URL,
@@ -54,7 +55,6 @@ from reemote.roles.step_ca import (
     parse_checksums,
     parse_release_tag,
 )
-from reemote.rolevars import resolve_vars
 from tests.simulated_host import SimulatedHost
 
 VERSION = "0.28.2"

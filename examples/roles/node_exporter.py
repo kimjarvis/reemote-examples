@@ -96,6 +96,8 @@ from collections.abc import Generator
 from pathlib import Path
 from typing import Any
 
+from reemote.modules import server
+
 from reemote import (
     CommandError,
     Host,
@@ -112,7 +114,6 @@ from reemote import (
     systemd,
     validate_inventory,
 )
-from reemote.modules import server
 from reemote.roles import NodeExporterVars, node_exporter
 from reemote.roles.node_exporter import SERVICE, TARGET_FAMILIES, UNIT_PATH, archive_dir
 

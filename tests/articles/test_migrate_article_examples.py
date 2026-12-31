@@ -17,6 +17,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from reemote.drivers import LogEntry
+from reemote.stages import Barrier
 
 from reemote import (
     ApplyReport,
@@ -29,8 +31,6 @@ from reemote import (
     run_waves,
     systemd,
 )
-from reemote.drivers import LogEntry
-from reemote.stages import Barrier
 from tests.navigation import nav_entries
 from tests.simulated_host import SimulatedHost
 

@@ -7,14 +7,14 @@ import importlib
 
 import pytest
 from pydantic import ValidationError
-
-from reemote import CommandError, resolve_vars, run_waves
 from reemote.actions import Shell
 from reemote.hosts import Host
 from reemote.modules import dnf, snap, systemd
 from reemote.provision.lxd import LxdProvisionVars
 from reemote.provision.lxd import provision as provision_wave
 from reemote.stages import ActionRequest, FactRequest
+
+from reemote import CommandError, resolve_vars, run_waves
 from tests.simulated_host import SimulatedHost
 
 provision_module = importlib.import_module("reemote.provision.lxd.provision")

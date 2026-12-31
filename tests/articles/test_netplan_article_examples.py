@@ -24,8 +24,6 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
-
-from reemote import Host, OperationRequest, netplan, run, validate_inventory
 from reemote.modules.files.files import InstallCommand, InstallSpoolCommand
 from reemote.modules.netplan.netplan import (
     NetplanApplyCommand,
@@ -34,6 +32,8 @@ from reemote.modules.netplan.netplan import (
     NetplanFileUploadCommand,
     NetplanGenerateCommand,
 )
+
+from reemote import Host, OperationRequest, netplan, run, validate_inventory
 from tests.navigation import nav_entries
 from tests.simulated_host import SimulatedHost
 

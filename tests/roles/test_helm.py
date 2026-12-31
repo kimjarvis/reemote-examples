@@ -32,9 +32,10 @@ import hashlib
 from typing import Any
 
 import pytest
+from reemote.modules.files import files as files_module
+from reemote.rolevars import resolve_vars
 
 from reemote import run_waves
-from reemote.modules.files import files as files_module
 from reemote.roles import HelmChecksum, HelmVars, helm
 from reemote.roles.helm import (
     HELM_CHECKSUMS,
@@ -43,7 +44,6 @@ from reemote.roles.helm import (
     staged_binary,
     staging_for,
 )
-from reemote.rolevars import resolve_vars
 from tests.simulated_host import SimulatedHost
 
 VERSION = "v4.3.2"

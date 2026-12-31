@@ -7,14 +7,14 @@ import importlib
 
 import pytest
 from pydantic import ValidationError
-
-from reemote import CommandError, resolve_vars, run_waves
 from reemote.actions import Shell
 from reemote.hosts import Host
 from reemote.modules import apt, dnf, server
 from reemote.provision.quadlet import QuadletProvisionVars
 from reemote.provision.quadlet import provision as provision_wave
 from reemote.stages import ActionRequest
+
+from reemote import CommandError, resolve_vars, run_waves
 from tests.simulated_host import SimulatedHost
 
 provision_module = importlib.import_module("reemote.provision.quadlet.provision")

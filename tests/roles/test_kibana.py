@@ -47,9 +47,11 @@ restarts.
 
 import pytest
 from pydantic import ValidationError
+from reemote.modules.files import files as files_module
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import CheckpointRequest, ControlRequest, FactRequest
 
 from reemote import run_waves
-from reemote.modules.files import files as files_module
 from reemote.roles import KibanaVars, kibana
 from reemote.roles.kibana import (
     BUNDLED_TEMPLATE,
@@ -66,8 +68,6 @@ from reemote.roles.kibana import (
     kibana_plan,
     render_kibana_conf,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import CheckpointRequest, ControlRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 #: The handler request keeps ``restart_handler``'s default label, not a name of

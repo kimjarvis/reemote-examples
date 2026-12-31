@@ -84,6 +84,8 @@ import sys
 from collections.abc import Generator
 from pathlib import Path
 
+from reemote.modules import netplan as netplan_mod
+
 from reemote import (
     CommandError,
     ConnectionTimeoutError,
@@ -98,7 +100,6 @@ from reemote import (
     run_waves,
     validate_inventory,
 )
-from reemote.modules import netplan as netplan_mod
 from reemote.roles import NetplanVars, netplan
 from reemote.roles.netplan import DEFAULT_CONFIG_FILE, TARGET_FAMILIES
 

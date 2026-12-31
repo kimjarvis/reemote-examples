@@ -41,11 +41,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import RoleVarsError, resolve_vars
 
 from reemote import run_waves
 from reemote.roles import GlusterfsVars, glusterfs
 from reemote.roles.glusterfs import GLUSTERFS_PACKAGES, PPA_NAME
-from reemote.rolevars import RoleVarsError, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 DEPS_NAME = "Ensure dependencies are installed"

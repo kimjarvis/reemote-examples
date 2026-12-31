@@ -151,6 +151,10 @@ from collections.abc import Generator
 from pathlib import Path
 from typing import Any
 
+from reemote.modules import dnf
+from reemote.modules import pip as pip_ops
+from reemote.modules import systemd as sd
+
 from reemote import (
     CommandError,
     Host,
@@ -167,9 +171,6 @@ from reemote import (
     scoped,
     validate_inventory,
 )
-from reemote.modules import dnf
-from reemote.modules import pip as pip_ops
-from reemote.modules import systemd as sd
 from reemote.roles import PipVars, SupervisorVars, pip, supervisor
 from reemote.roles.supervisor import (
     BIN_PATH,

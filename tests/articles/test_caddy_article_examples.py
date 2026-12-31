@@ -15,6 +15,7 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
+from reemote.modules.caddy.caddy import _spool_path
 
 from reemote import (
     CommandError,
@@ -25,7 +26,6 @@ from reemote import (
     run,
     validate_inventory,
 )
-from reemote.modules.caddy.caddy import _spool_path
 from tests.simulated_host import SimulatedHost
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent

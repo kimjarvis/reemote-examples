@@ -28,6 +28,8 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import scoped
 
 from reemote import run_waves
 from reemote.roles import ZfsOutputs, ZfsVars, zfs
@@ -53,8 +55,6 @@ from reemote.roles.zfs import (
     resolved_pools,
     undefined_units,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import scoped
 from tests.simulated_host import SimulatedHost
 
 # --- the shell-barrier strings the body always emits --------------------------

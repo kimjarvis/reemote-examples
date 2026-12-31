@@ -43,10 +43,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
-
-from reemote import run_waves
 from reemote.modules.files import files as files_module
 from reemote.modules.files.files import _install_spool_path
+from reemote.rolevars import resolve_vars
+
+from reemote import run_waves
 from reemote.roles import GoVars, go
 from reemote.roles.go import (
     DEFAULT_CHECKSUM,
@@ -64,7 +65,6 @@ from reemote.roles.go import (
     resolve_download_url,
     resolve_go,
 )
-from reemote.rolevars import resolve_vars
 from tests.simulated_host import SimulatedHost
 
 VERSION = "1.17.3"

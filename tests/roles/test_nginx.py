@@ -54,10 +54,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
-
-from reemote import run_waves
 from reemote.hosts import CommandError
 from reemote.modules.files.files import _install_spool_path
+from reemote.rolevars import RoleVarsError, resolve_vars
+
+from reemote import run_waves
 from reemote.roles import NginxVars, nginx
 from reemote.roles.nginx import (
     PPA_NAME,
@@ -70,7 +71,6 @@ from reemote.roles.nginx import (
     restart_notifying_names,
     vhost_filename,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 NGINX_CONF = "/etc/nginx/nginx.conf"

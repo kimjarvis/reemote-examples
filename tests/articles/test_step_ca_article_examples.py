@@ -25,6 +25,19 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
+from reemote.modules.apt.apt import AptInstallCommand
+from reemote.modules.dnf.dnf import DnfInstallCommand
+from reemote.modules.files.files import InstallCommand, InstallSpoolCommand
+from reemote.modules.step_ca.step_ca import (
+    StepCaInitCommand,
+    StepDirectoryCommand,
+    StepGroupAddCommand,
+    StepInstallBinariesCommand,
+    StepProvisionerAddCommand,
+    StepServiceCommand,
+    StepUnitInstallCommand,
+    StepUserAddCommand,
+)
 
 from reemote import (
     FactCache,
@@ -38,19 +51,6 @@ from reemote import (
     run,
     step_ca,
     validate_inventory,
-)
-from reemote.modules.apt.apt import AptInstallCommand
-from reemote.modules.dnf.dnf import DnfInstallCommand
-from reemote.modules.files.files import InstallCommand, InstallSpoolCommand
-from reemote.modules.step_ca.step_ca import (
-    StepCaInitCommand,
-    StepDirectoryCommand,
-    StepGroupAddCommand,
-    StepInstallBinariesCommand,
-    StepProvisionerAddCommand,
-    StepServiceCommand,
-    StepUnitInstallCommand,
-    StepUserAddCommand,
 )
 from tests.navigation import nav_entries
 from tests.simulated_host import SimulatedHost

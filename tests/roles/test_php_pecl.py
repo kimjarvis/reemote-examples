@@ -40,9 +40,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.core import Privilege
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import ActionRequest, scoped
 
 from reemote import CommandError, run_waves
-from reemote.core import Privilege
 from reemote.roles import PhpPeclVars, php_pecl
 from reemote.roles.php_pecl import (
     INSTALL_NAME,
@@ -53,8 +55,6 @@ from reemote.roles.php_pecl import (
     pecl_install_command,
     pecl_succeeded,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import ActionRequest, scoped
 from tests.simulated_host import SimulatedHost
 
 REDIS_BARRIER = extension_install_name("redis")

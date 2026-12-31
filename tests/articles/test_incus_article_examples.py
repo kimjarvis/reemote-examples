@@ -18,8 +18,6 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
-
-from reemote import CommandError, Host, OperationRequest, Shell, run, validate_inventory
 from reemote.modules.files.files import InstallCommand, InstallSpoolCommand
 from reemote.modules.incus.incus import (
     IncusInitCommand,
@@ -31,6 +29,8 @@ from reemote.modules.incus.incus import (
     IncusStateCommand,
     IncusStorageCreateCommand,
 )
+
+from reemote import CommandError, Host, OperationRequest, Shell, run, validate_inventory
 from tests.navigation import nav_entries
 from tests.simulated_host import SimulatedHost
 

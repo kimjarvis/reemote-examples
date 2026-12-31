@@ -48,12 +48,14 @@ pass a no-op.
 import json
 
 import pytest
-
 import reemote.modules.apt.apt as apt_module
 import reemote.modules.files.files as files_module
-from reemote import run_waves
 from reemote.modules.files import FileExists
 from reemote.modules.server import Groups, LinuxDistribution
+from reemote.rolevars import resolve_vars
+from reemote.stages import CheckpointRequest, FactRequest
+
+from reemote import run_waves
 from reemote.roles import DockerVars, docker
 from reemote.roles.docker import (
     DEBIAN_OBSOLETE_PACKAGES,
@@ -70,8 +72,6 @@ from reemote.roles.docker import (
     notifying_names,
     render_daemon_json,
 )
-from reemote.rolevars import resolve_vars
-from reemote.stages import CheckpointRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 SOURCES_PATH = "/etc/apt/sources.list.d/docker.sources"

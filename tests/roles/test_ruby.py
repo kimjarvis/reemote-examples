@@ -45,9 +45,11 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.modules import apt, dnf, files
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import CheckpointRequest, FactRequest
 
 from reemote import run_waves
-from reemote.modules import apt, dnf, files
 from reemote.roles import GemSpec, RubyVars, ruby
 from reemote.roles.ruby import (
     APT_CACHE_VALID_TIME,
@@ -63,8 +65,6 @@ from reemote.roles.ruby import (
     development_group_for,
     gem_spec,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import CheckpointRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 # The targets' install_gems, the same shape the inventory carries as a

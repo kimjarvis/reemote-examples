@@ -39,9 +39,11 @@ off-schema family.
 from typing import Any
 
 import pytest
+from reemote.modules.files import files as files_module
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import ControlRequest
 
 from reemote import run_waves
-from reemote.modules.files import files as files_module
 from reemote.roles import GithubUserSpec, GithubUsersVars, github_users
 from reemote.roles.github_users import (
     BECOME_METHODS,
@@ -53,8 +55,6 @@ from reemote.roles.github_users import (
     parse_github_keys,
     privilege_kwargs,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import ControlRequest
 from tests.simulated_host import SimulatedHost
 
 ALICE_URL = "https://github.com/alice.keys"

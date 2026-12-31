@@ -54,11 +54,13 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
-
-from reemote import run_waves
 from reemote.commands import WaitTimeoutError
 from reemote.modules.files import files as files_module
 from reemote.modules.server import PortInfo, TcpEndpointInfo
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import CheckpointRequest, ControlRequest, FactRequest
+
+from reemote import run_waves
 from reemote.roles import ElasticsearchVars, elasticsearch
 from reemote.roles.elasticsearch import (
     CONF_GROUP,
@@ -84,8 +86,6 @@ from reemote.roles.elasticsearch import (
     render_jvm_options,
     version_major,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import CheckpointRequest, ControlRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 #: The handler request keeps ``restart_handler``'s default label, not a name of

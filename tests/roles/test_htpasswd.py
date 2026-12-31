@@ -50,9 +50,10 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.modules.files import HTPASSWD_SCHEMES, htpasswd_hash, htpasswd_verify
+from reemote.rolevars import RoleVarsError, resolve_vars
 
 from reemote import run_waves
-from reemote.modules.files import HTPASSWD_SCHEMES, htpasswd_hash, htpasswd_verify
 from reemote.roles import HtpasswdCredential, HtpasswdVars, htpasswd
 from reemote.roles.htpasswd import (
     FAMILIES,
@@ -61,7 +62,6 @@ from reemote.roles.htpasswd import (
     UBUNTU_REQUIRED_PACKAGES,
     merge_credentials,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 TARGET = "ubuntu"

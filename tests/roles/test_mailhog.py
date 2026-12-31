@@ -31,10 +31,12 @@ import hashlib
 from typing import Any
 
 import pytest
-
-from reemote import run_waves
 from reemote.core import Privilege
 from reemote.modules.files import files as files_module
+from reemote.rolevars import RoleVarsError, resolve_vars
+from reemote.stages import FactRequest
+
+from reemote import run_waves
 from reemote.roles import MailhogVars, mailhog
 from reemote.roles.mailhog import (
     UNIT_PATH,
@@ -43,8 +45,6 @@ from reemote.roles.mailhog import (
     mhsendmail_binary_url,
     render_unit,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
-from reemote.stages import FactRequest
 from tests.simulated_host import SimulatedHost
 
 INSTALL_DIR = "/opt/mailhog"

@@ -19,8 +19,9 @@ import sys
 from collections.abc import Generator
 from pathlib import Path
 
-from reemote import Host, Shell, files, op
 from reemote.stages import StageItem, act
+
+from reemote import Host, Shell, files, op
 
 _HERE = Path(__file__).resolve().parent
 if str(_HERE) not in sys.path:

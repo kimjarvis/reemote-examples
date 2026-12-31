@@ -127,6 +127,8 @@ from collections.abc import Generator
 from pathlib import Path
 from typing import Any
 
+from reemote.modules import systemd as sd
+
 from reemote import (
     CommandError,
     Host,
@@ -141,7 +143,6 @@ from reemote import (
     run_waves,
     validate_inventory,
 )
-from reemote.modules import systemd as sd
 from reemote.roles import SystemdVars, systemd
 from reemote.roles.systemd import TARGET_FAMILIES
 

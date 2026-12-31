@@ -43,9 +43,11 @@ import json
 from typing import Any
 
 import pytest
+from reemote.modules.files import files as files_module
+from reemote.rolevars import resolve_vars
+from reemote.stages import ActionRequest, ControlRequest, FactRequest
 
 from reemote import run_waves
-from reemote.modules.files import files as files_module
 from reemote.roles import ComposerVars, composer
 from reemote.roles.composer import (
     INSTALLER_PATH,
@@ -60,8 +62,6 @@ from reemote.roles.composer import (
     resolve_home,
     resolve_settings,
 )
-from reemote.rolevars import resolve_vars
-from reemote.stages import ActionRequest, ControlRequest, FactRequest
 from tests.simulated_host import SimulatedHost
 
 DEST = "/usr/local/bin/composer"

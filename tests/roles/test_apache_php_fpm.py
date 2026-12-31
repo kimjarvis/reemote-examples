@@ -42,10 +42,10 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.rolevars import RoleVarsError, resolve_vars
 
 from reemote import run_waves
 from reemote.roles import ApachePhpFpmVars, apache_php_fpm
-from reemote.rolevars import RoleVarsError, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 MODS_AVAILABLE = "/etc/apache2/mods-available"

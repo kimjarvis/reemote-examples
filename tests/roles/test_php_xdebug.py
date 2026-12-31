@@ -54,11 +54,12 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
-
-from reemote import CommandError, resolve_vars, run_waves
 from reemote.handlers import changed_hosts
 from reemote.modules.files import files as files_module
 from reemote.modules.files.files import _unarchive_spool_path
+from reemote.rolevars import RoleVarsError
+
+from reemote import CommandError, resolve_vars, run_waves
 from reemote.roles import PhpVars, PhpXdebugVars, php_xdebug
 from reemote.roles.php import PhpOutputs, resolve_php
 from reemote.roles.php_xdebug import (
@@ -71,7 +72,6 @@ from reemote.roles.php_xdebug import (
     render_xdebug_ini,
     resolve_xdebug,
 )
-from reemote.rolevars import RoleVarsError
 from tests.simulated_host import SimulatedHost
 
 # Ubuntu 24.04, so php's own table selects PHP 8.3 -- the version every path below

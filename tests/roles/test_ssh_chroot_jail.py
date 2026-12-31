@@ -71,9 +71,10 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from reemote.hosts import CommandError
+from reemote.rolevars import RoleVarsError, resolve_vars
 
 from reemote import run_waves
-from reemote.hosts import CommandError
 from reemote.roles import SshChrootJailVars, ssh_chroot_jail
 from reemote.roles.ssh_chroot_jail import (
     BIN_COPY_NAME,
@@ -116,7 +117,6 @@ from reemote.roles.ssh_chroot_jail import (
     user_request_name,
     with_library_dir,
 )
-from reemote.rolevars import RoleVarsError, resolve_vars
 from tests.simulated_host import SimulatedHost
 
 JAIL = "/var/jail"
