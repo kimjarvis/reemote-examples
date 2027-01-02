@@ -1,0 +1,20 @@
+[
+  {
+    "host": "demo0",
+    "family": "Alpine",
+    "connection": {
+      "connector": "docker",
+      "identifier": "demo0",
+      "docker_cmd": "podman"
+    }
+  },
+  {
+    "host": "demo1",
+    "family": "Alpine",
+    "connection": {
+      "connector": "docker",
+      "identifier": "demo1",
+      "docker_cmd": "podman"
+    }
+  }
+]
